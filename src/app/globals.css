@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+
+  /* Apple SF Pro system font stack */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", Inter, Arial, sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Smooth motion */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-dramatic: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ss01" 1;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  p {
+    line-height: 1.65;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-apple {
+    font-family: var(--font-sans);
+  }
+
+  .font-apple-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Cinematic slow transitions */
+  .transition-cinematic {
+    transition-duration: 700ms;
+    transition-timing-function: var(--ease-cinematic);
+  }
+
+  .transition-slow {
+    transition-duration: 1200ms;
+    transition-timing-function: var(--ease-soft);
+  }
+
+  /* Editorial underline */
+  .underline-editorial {
+    position: relative;
+  }
+
+  .underline-editorial::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: white;
+    transition: width 600ms var(--ease-cinematic);
+  }
+
+  .underline-editorial:hover::after {
+    width: 100%;
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Hover Invert Styles */
+  html[data-invert="true"] {
+    filter: invert(1) hue-rotate(180deg);
+    transition: filter 0.3s ease;
+  }
+
+  /* Ensure images and videos look natural when inverted */
+  html[data-invert="true"] img,
+  html[data-invert="true"] video {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  /* Optional: smooth transition for the inversion effect */
+  html {
+    transition: filter 0.3s ease;
+  }
 }
